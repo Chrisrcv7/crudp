@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Cuidado Infantil</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Opcional: Bootstrap -->
+  <!-- <link rel="stylesheet" href="css/bootstrap.min.css"> -->
+</head>
+<body>
+  <div class="container">
+    <h1>Control de Cuidado Infantil</h1>
+
+    <!-- Formulario de Ingreso -->
+    <form id="registroForm">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required><br><br>
+
+      <label for="fechaIngreso">Fecha de Ingreso:</label>
+      <input type="date" id="fechaIngreso" name="fechaIngreso" required><br><br>
+
+      <label for="edad">Edad:</label>
+      <input type="number" id="edad" name="edad" min="0" required><br><br>
+
+      <label for="horario">Horario de Atención:</label>
+      <input type="text" id="horario" name="horario"><br><br>
+
+      <label for="fechaCorte">Fecha de Corte:</label>
+      <input type="date" id="fechaCorte" name="fechaCorte" required><br><br>
+
+      <label for="observaciones">Observaciones:</label>
+      <textarea id="observaciones" name="observaciones"></textarea><br><br>
+
+      <label for="costoMensual">Costo Mensual:</label>
+      <input type="number" id="costoMensual" name="costoMensual" min="0" step="0.01" required><br><br>
+
+      <label>Tipo de Cliente:</label>
+      <input type="radio" id="prepago" name="tipoCliente" value="Prepago" required>
+      <label for="prepago">Prepago</label>
+      <input type="radio" id="pospago" name="tipoCliente" value="Pospago" required>
+      <label for="pospago">Pospago</label><br><br>
+
+      <button type="button" id="guardarBtn">Guardar</button>
+      <button type="button" id="actualizarBtn" style="display:none;">Actualizar</button>
+      <input type="hidden" id="registroId">
+    </form>
+
+    <!-- Filtros -->
+    <div id="filtros">
+      <label for="filtroFecha">Filtrar por Fecha:</label>
+      <input type="date" id="filtroFecha">
+      <button type="button" id="filtrarBtn">Filtrar</button>
+    </div>
+
+    <!-- Tabla de Registros -->
+    <table id="registrosTable">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Fecha Ingreso</th>
+          <th>Edad</th>
+          <th>Horario</th>
+          <th>Fecha Corte</th>
+          <th>Costo Mensual</th>
+          <th>Tipo Cliente</th>
+          <th>Estado Pago</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Los registros se insertarán aquí dinámicamente -->
+      </tbody>
+    </table>
+
+    <!-- Alertas -->
+    <div id="alertas">
+      <!-- Las alertas se insertarán aquí dinámicamente -->
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

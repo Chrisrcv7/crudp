@@ -1,0 +1,77 @@
+/* Estilos generales */
+body {
+  font-family: sans-serif;
+  margin: 20px;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Estilos para el formulario */
+#registroForm label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+#registroForm input[type="text"],
+#registroForm input[type="date"],
+#registroForm input[type="number"],
+#registroForm textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#registroForm button {
+  padding: 10px 15px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Estilos para la tabla */
+#registrosTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+#registrosTable th,
+#registrosTable td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+#registrosTable th {
+  background-color: #f2f2f2;
+}
+
+/* Estilos para las alertas */
+#alertas {
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #f00;
+  background-color: #fee;
+  color: #f00;
+}
+
+/* Diseño responsive (ejemplo básico) */
+@media (max-width: 600px) {
+  .container {
+    margin: 10px;
+  }
+
+  #registroForm input[type="text"],
+  #registroForm input[type="date"],
+  #registroForm input[type="number"],
+  #registroForm textarea {
+    width: 90%; /* Ajuste para pantallas más pequeñas */
+  }
+}
