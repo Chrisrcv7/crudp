@@ -4,6 +4,12 @@ const nombreInput = document.getElementById("nombre");
 const fechaNacimientoInput = document.getElementById("fechaNacimiento");
 const horaEntradaInput = document.getElementById("horaEntrada");
 const horaSalidaInput = document.getElementById("horaSalida");
+const lunesCheckbox = document.getElementById("lunes");
+const martesCheckbox = document.getElementById("martes");
+const miercolesCheckbox = document.getElementById("miercoles");
+const juevesCheckbox = document.getElementById("jueves");
+const viernesCheckbox = document.getElementById("viernes");
+const recorridoCheckbox = document.getElementById("recorrido");
 const fechaIngresoCorteInput = document.getElementById("fechaIngresoCorte");
 const observacionesInput = document.getElementById("observaciones");
 const costoMensualInput = document.getElementById("costoMensual");
@@ -14,10 +20,11 @@ const actualizarBtn = document.getElementById("actualizarBtn");
 const registroIdInput = document.getElementById("registroId");
 const registrosTable = document.getElementById("registrosTable");
 const alertasDiv = document.getElementById("alertas");
-const filtroFechaInput = document.getElementById("filtroFecha");
-const filtrarBtn = document.getElementById("filtrarBtn");
 const habilitarEdicionCheckbox = document.getElementById("habilitarEdicion");
 const edadDetalladaDiv = document.getElementById("edadDetallada");
+
+let columnaOrdenada = null;
+let ordenAscendente = true;
 
 // Funciones
 function calcularEdad(fechaNacimiento) {
@@ -45,33 +52,35 @@ function calcularEdad(fechaNacimiento) {
     };
 }
 
-
 function actualizarTabla() {
   const registros = obtenerDelStorage();
   const tbody = registrosTable.querySelector("tbody");
   tbody.innerHTML = ""; // Limpiar la tabla
 
   registros.forEach(registro => {
-    const edadCalculada = calcularEdad(registro.fechaNacimiento);
+      const edadCalculada = calcularEdad(registro.fechaNacimiento);
       const edadTexto = `${edadCalculada.anios} años, ${edadCalculada.meses} meses, ${edadCalculada.dias} días`;
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${registro.nombre}</td>
-      <td>${registro.fechaNacimiento}</td>
-      <td>${edadTexto}</td>
-      <td>${registro.horaEntrada}</td>
-      <td>${registro.horaSalida}</td>
-      <td>${registro.fechaIngresoCorte}</td>
-      <td>${registro.costoMensual}</td>
-      <td>${registro.tipoCliente}</td>
-      <td>${registro.estadoPago || 'Pendiente'}</td>
-      <td>
-        <button class="editarBtn" data-id="${registro.id}">Editar</button>
-        <button class="eliminarBtn" data-id="${registro.id}">Eliminar</button>
-        <button class="pagarBtn" data-id="${registro.id}">Pagar</button>
-      </td>
-    `;
-    tbody.appendChild(tr);
+      const diasSeleccionados = registro.diasSemana ? registro.diasSemana.join(', ') : '';
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${registro.nombre}</td>
+        <td>${registro.fechaNacimiento}</td>
+        <td>${edadTexto}</td>
+        <td>${registro.horaEntrada}</td>
+        <td>${registro.horaSalida}</td>
+        <td>${diasSeleccionados}</td>
+        <td>${registro.recorrido ? 'Sí' : 'No'}</td>
+        <td>${registro.fechaIngresoCorte}</td>
+        <td>${registro.costoMensual}</td>
+        <td>${registro.tipoCliente}</td>
+        <td>${registro.estadoPago || 'Pendiente'}</td>
+        <td>
+          <button class="editarBtn" data-id="${registro.id}">Editar</button>
+          <button class="eliminarBtn" data-id="${registro.id}">Eliminar</button>
+          <button class="pagarBtn" data-id="${registro.id}">Pagar</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
   });
 
   // Agregar event listeners a los botones dinámicamente
@@ -82,7 +91,7 @@ function actualizarTabla() {
 
   document.querySelectorAll('.eliminarBtn').forEach(button => {
     button.addEventListener('click', () => eliminarRegistro(button.dataset.id));
-      button.disabled = !habilitarEdicionCheckbox.checked; // Deshabilitar si el checkbox no está marcado
+    button.disabled = !habilitarEdicionCheckbox.checked; // Deshabilitar si el checkbox no está marcado
   });
 
     document.querySelectorAll('.pagarBtn').forEach(button => {
@@ -96,6 +105,8 @@ function guardarRegistro() {
   const fechaNacimiento = fechaNacimientoInput.value;
   const horaEntrada = horaEntradaInput.value;
   const horaSalida = horaSalidaInput.value;
+  const diasSemana = Array.from(document.querySelectorAll('input[name="diasSemana"]:checked')).map(checkbox => checkbox.value);
+  const recorrido = recorridoCheckbox.checked;
   const fechaIngresoCorte = fechaIngresoCorteInput.value;
   const observaciones = observacionesInput.value;
   const costoMensual = parseFloat(costoMensualInput.value);
@@ -107,6 +118,8 @@ function guardarRegistro() {
     fechaNacimiento,
     horaEntrada,
     horaSalida,
+    diasSemana,
+    recorrido,
     fechaIngresoCorte,
     observaciones,
     costoMensual,
@@ -129,6 +142,13 @@ function editarRegistro(id) {
     fechaNacimientoInput.value = registro.fechaNacimiento;
     horaEntradaInput.value = registro.horaEntrada;
     horaSalidaInput.value = registro.horaSalida;
+
+    // Marcar los checkboxes de los días de la semana
+    document.querySelectorAll('input[name="diasSemana"]').forEach(checkbox => {
+      checkbox.checked = registro.diasSemana && registro.diasSemana.includes(checkbox.value);
+    });
+
+    recorridoCheckbox.checked = registro.recorrido;
     fechaIngresoCorteInput.value = registro.fechaIngresoCorte;
     observacionesInput.value = registro.observaciones;
     costoMensualInput.value = registro.costoMensual;
@@ -147,9 +167,11 @@ function editarRegistro(id) {
 function actualizarRegistro() {
   const id = registroIdInput.value;
   const nombre = nombreInput.value;
-    const fechaNacimiento = fechaNacimientoInput.value;
-    const horaEntrada = horaEntradaInput.value;
-    const horaSalida = horaSalidaInput.value;
+  const fechaNacimiento = fechaNacimientoInput.value;
+  const horaEntrada = horaEntradaInput.value;
+  const horaSalida = horaSalidaInput.value;
+  const diasSemana = Array.from(document.querySelectorAll('input[name="diasSemana"]:checked')).map(checkbox => checkbox.value);
+  const recorrido = recorridoCheckbox.checked;
   const fechaIngresoCorte = fechaIngresoCorteInput.value;
   const observaciones = observacionesInput.value;
   const costoMensual = parseFloat(costoMensualInput.value);
@@ -158,8 +180,10 @@ function actualizarRegistro() {
   const newData = {
     nombre,
     fechaNacimiento,
-      horaEntrada,
-      horaSalida,
+    horaEntrada,
+    horaSalida,
+    diasSemana,
+    recorrido,
     fechaIngresoCorte,
     observaciones,
     costoMensual,
@@ -180,61 +204,6 @@ function eliminarRegistro(id) {
   }
 }
 
-function filtrarPorFecha() {
-  const fechaFiltro = filtroFechaInput.value;
-  if (!fechaFiltro) {
-    actualizarTabla(); // Si no hay fecha, muestra todos los registros
-    return;
-  }
-
-  const registros = obtenerDelStorage();
-  const registrosFiltrados = registros.filter(registro => registro.fechaNacimiento === fechaFiltro);
-  mostrarRegistrosFiltrados(registrosFiltrados);
-}
-
-function mostrarRegistrosFiltrados(registros) {
-    const tbody = registrosTable.querySelector("tbody");
-    tbody.innerHTML = ""; // Limpiar la tabla
-
-    registros.forEach(registro => {
-      const edadCalculada = calcularEdad(registro.fechaNacimiento);
-        const edadTexto = `${edadCalculada.anios} años, ${edadCalculada.meses} meses, ${edadCalculada.dias} días`;
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${registro.nombre}</td>
-        <td>${registro.fechaNacimiento}</td>
-        <td>${edadTexto}</td>
-        <td>${registro.horaEntrada}</td>
-        <td>${registro.horaSalida}</td>
-        <td>${registro.fechaIngresoCorte}</td>
-        <td>${registro.costoMensual}</td>
-        <td>${registro.tipoCliente}</td>
-        <td>${registro.estadoPago || 'Pendiente'}</td>
-        <td>
-          <button class="editarBtn" data-id="${registro.id}">Editar</button>
-          <button class="eliminarBtn" data-id="${registro.id}">Eliminar</button>
-          <button class="pagarBtn" data-id="${registro.id}">Pagar</button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    // Agregar event listeners a los botones dinámicamente
-    document.querySelectorAll('.editarBtn').forEach(button => {
-      button.addEventListener('click', () => editarRegistro(button.dataset.id));
-        button.disabled = !habilitarEdicionCheckbox.checked; // Deshabilitar si el checkbox no está marcado
-    });
-
-    document.querySelectorAll('.eliminarBtn').forEach(button => {
-      button.addEventListener('click', () => eliminarRegistro(button.dataset.id));
-      button.disabled = !habilitarEdicionCheckbox.checked; // Deshabilitar si el checkbox no está marcado
-    });
-
-      document.querySelectorAll('.pagarBtn').forEach(button => {
-      button.addEventListener('click', () => registrarPago(button.dataset.id));
-      button.disabled = !habilitarEdicionCheckbox.checked; // Deshabilitar si el checkbox no está marcado
-    });
-}
 function registrarPago(id) {
     const registros = obtenerDelStorage();
     const registro = registros.find(registro => registro.id === id);
@@ -300,12 +269,49 @@ function actualizarEstadoBotones() {
     button.disabled = disabled;
   });
 }
+
+function ordenarTabla(columna) {
+  const registros = obtenerDelStorage();
+
+  if (columnaOrdenada === columna) {
+    ordenAscendente = !ordenAscendente;
+  } else {
+    columnaOrdenada = columna;
+    ordenAscendente = true;
+  }
+
+  registros.sort((a, b) => {
+    let valorA = a[columna];
+    let valorB = b[columna];
+
+    if (typeof valorA === 'string') {
+      valorA = valorA.toLowerCase();
+      valorB = valorB.toLowerCase();
+    }
+
+    if (valorA < valorB) {
+      return ordenAscendente ? -1 : 1;
+    }
+    if (valorA > valorB) {
+      return ordenAscendente ? 1 : -1;
+    }
+    return 0;
+  });
+
+  guardarEnStorage(registros); // Guardar la lista ordenada
+  actualizarTabla();
+}
+
 // Event Listeners
 guardarBtn.addEventListener("click", guardarRegistro);
 actualizarBtn.addEventListener("click", actualizarRegistro);
-filtrarBtn.addEventListener("click", filtrarPorFecha);
 habilitarEdicionCheckbox.addEventListener("change", () => {
     actualizarEstadoBotones(); // Actualiza el estado de los botones
+});
+
+// Event listeners para ordenar las columnas
+document.querySelectorAll('th[data-columna]').forEach(th => {
+  th.addEventListener('click', () => ordenarTabla(th.dataset.columna));
 });
 
 // Inicialización
