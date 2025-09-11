@@ -52,6 +52,13 @@ function calcularEdad(fechaNacimiento) {
     };
 }
 
+function enmascararFechaCorte(fecha) {
+    const fechaObj = new Date(fecha);
+    const mes = 'XX'; //fechaObj.getMonth().toString().padStart(2, 'X');
+    const anio = 'X'; //fechaObj.getFullYear().toString().slice(-1);
+    return `${fechaObj.getDate()}/${mes}/${anio}`;
+}
+
 function actualizarTabla() {
   const registros = obtenerDelStorage();
   const tbody = registrosTable.querySelector("tbody");
@@ -61,6 +68,7 @@ function actualizarTabla() {
       const edadCalculada = calcularEdad(registro.fechaNacimiento);
       const edadTexto = `${edadCalculada.anios} años, ${edadCalculada.meses} meses, ${edadCalculada.dias} días`;
       const diasSeleccionados = registro.diasSemana ? registro.diasSemana.map(dia => dia.substring(0, 2)).join(', ') : ''; // Obtener las iniciales
+      const fechaCorteEnmascarada = enmascararFechaCorte(registro.fechaIngresoCorte);
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
@@ -70,7 +78,7 @@ function actualizarTabla() {
         <td>${registro.horaSalida}</td>
         <td>${diasSeleccionados}</td>
         <td>${registro.recorrido ? 'Sí' : 'No'}</td>
-        <td>${registro.fechaIngresoCorte}</td>
+        <td>${fechaCorteEnmascarada}</td>
         <td>${registro.costoMensual}</td>
         <td>${registro.tipoCliente}</td>
         <td>${registro.estadoPago || 'Pendiente'}</td>
@@ -241,7 +249,8 @@ function verificarPagosVencidos() {
             fechaVencimiento.setDate(fechaCorte.getDate() + 5); // 5 días de gracia
 
             if (hoy > fechaVencimiento) {
-                alertas.push(`Pago vencido para ${registro.nombre}. Fecha de corte: ${registro.fechaIngresoCorte}`);
+                const fechaCorteEnmascarada = enmascararFechaCorte(registro.fechaIngresoCorte);
+                alertas.push(`Pago vencido para ${registro.nombre}. Fecha de corte: ${fechaCorteEnmascarada}`);
             }
         }
     });
