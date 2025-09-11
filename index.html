@@ -14,7 +14,7 @@
 
     <!-- Formulario de Ingreso -->
     <form id="registroForm">
-      <label for="nombre">Nombre:</label>
+      <label for="nombre">Nombre del Niño:</label>
       <input type="text" id="nombre" name="nombre" required><br><br>
 
       <label for="fechaNacimiento">Fecha de Nacimiento:</label>
@@ -47,7 +47,7 @@
       <label for="observaciones">Observaciones:</label>
       <textarea id="observaciones" name="observaciones"></textarea><br><br>
 
-      <label for="costoMensual">Costo Mensual:</label>
+      <label for="costoMensual">Valor:</label>
       <input type="number" id="costoMensual" name="costoMensual" min="0" step="0.01" required><br><br>
 
       <label>Tipo de Cliente:</label>
@@ -72,15 +72,15 @@
       <thead>
         <tr>
           <th data-columna="nombre">Nombre</th>
-          <th data-columna="fechaNacimiento">Fecha Nacimiento</th>
+          <!-- <th>Fecha Nacimiento</th> -->
           <th>Edad</th>
-          <th data-columna="horaEntrada">Hora Entrada</th>
-          <th data-columna="horaSalida">Hora Salida</th>
+          <th data-columna="horaEntrada">Entrada</th>
+          <th data-columna="horaSalida">Salida</th>
           <th>Días</th>
           <th>Recorrido</th>
-          <th data-columna="fechaIngresoCorte">Fecha Ingreso (Corte)</th>
-          <th data-columna="costoMensual">Costo Mensual</th>
-          <th data-columna="tipoCliente">Tipo Cliente</th>
+          <th data-columna="fechaIngresoCorte">Corte</th>
+          <th data-columna="costoMensual">Valor</th>
+          <th data-columna="tipoCliente">Cliente</th>
           <th data-columna="estadoPago">Estado Pago</th>
           <th>Acciones</th>
         </tr>

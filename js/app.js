@@ -60,11 +60,11 @@ function actualizarTabla() {
   registros.forEach(registro => {
       const edadCalculada = calcularEdad(registro.fechaNacimiento);
       const edadTexto = `${edadCalculada.anios} años, ${edadCalculada.meses} meses, ${edadCalculada.dias} días`;
-      const diasSeleccionados = registro.diasSemana ? registro.diasSemana.join(', ') : '';
+      const diasSeleccionados = registro.diasSemana ? registro.diasSemana.map(dia => dia.substring(0, 2)).join(', ') : ''; // Obtener las iniciales
+
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>${registro.nombre}</td>
-        <td>${registro.fechaNacimiento}</td>
         <td>${edadTexto}</td>
         <td>${registro.horaEntrada}</td>
         <td>${registro.horaSalida}</td>
