@@ -4,102 +4,1557 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Control de Cuidado Infantil</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <!-- Opcional: Bootstrap -->
-  <!-- <link rel="stylesheet" href="css/bootstrap.min.css"> -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --primary-dark: #5a6fd8;
+      --secondary-color: #764ba2;
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --error-color: #ef4444;
+      --background-light: #f8fafc;
+      --card-background: #ffffff;
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--background-light) 0%, #e2e8f0 100%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    .card {
+      background: var(--card-background);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      padding: 0.75rem;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: white;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .checkbox-item input[type="checkbox"],
+    .checkbox-item input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-color);
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-success {
+      background: var(--success-color);
+      color: white;
+    }
+
+    .btn-warning {
+      background: var(--warning-color);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--error-color);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--text-secondary);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      padding: 1rem;
+      background: var(--background-light);
+      border-radius: 8px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary-color);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      min-width: 900px;
+    }
+
+    .table th {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .table th:hover {
+      background: var(--primary-dark);
+    }
+
+    .table th i {
+      margin-left: 0.5rem;
+      opacity: 0.7;
+    }
+
+    .table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table tr:hover {
+      background: var(--background-light);
+    }
+
+    .table .actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .table .btn {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .alerts {
+      margin-top: 1.5rem;
+    }
+
+    .alert {
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      animation: slideIn 0.3s ease;
+    }
+
+    .alert-danger {
+      background: #fef2f2;
+      color: var(--error-color);
+      border-left: 4px solid var(--error-color);
+    }
+
+    .alert-success {
+      background: #f0fdf4;
+      color: var(--success-color);
+      border-left: 4px solid var(--success-color);
+    }
+
+    .alert-warning {
+      background: #fffbeb;
+      color: var(--warning-color);
+      border-left: 4px solid var(--warning-color);
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      color: var(--primary-color);
+      border-left: 4px solid var(--primary-color);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .badge-success {
+      background: var(--success-color);
+      color: white;
+    }
+
+    .badge-warning {
+      background: var(--warning-color);
+      color: white;
+    }
+
+    .badge-danger {
+      background: var(--error-color);
+      color: white;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid var(--primary-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 15% auto;
+      padding: 2rem;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+      animation: modalSlide 0.3s ease;
+    }
+
+    @keyframes modalSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: -1rem;
+    }
+
+    .close:hover {
+      color: black;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .checkbox-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .form-actions {
+        justify-content: center;
+      }
+
+      .table .actions {
+        flex-direction: column;
+      }
+
+      .table th,
+      .table td {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+      }
+
+      .modal-content {
+        margin: 5% auto;
+        width: 95%;
+        padding: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        padding: 1rem;
+      }
+
+      .header h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-dark);
+    }
+
+    .connection-status {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 1001;
+      transition: all 0.3s ease;
+    }
+
+    .connection-status.connected {
+      background: var(--success-color);
+      color: white;
+    }
+
+    .connection-status.disconnected {
+      background: var(--error-color);
+      color: white;
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: transform 0.2s ease;
+      z-index: 1000;
+    }
+
+    .fab:hover {
+      transform: scale(1.1);
+    }
+  </style>
 </head>
 <body>
+  <!-- Connection Status -->
+  <div id="connectionStatus" class="connection-status disconnected">
+    <i class="fas fa-wifi"></i> Desconectado
+  </div>
+
   <div class="container">
-    <h1>Control de Cuidado Infantil</h1>
+    <!-- Header -->
+    <div class="header">
+      <h1><i class="fas fa-baby"></i> Control de Cuidado Infantil</h1>
+      <p>Sistema integral de gestión para centros de cuidado infantil</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats" id="statsContainer">
+      <div class="stat-card">
+        <div class="stat-number" id="totalNinos">0</div>
+        <div class="stat-label">Total Niños</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="pagosVencidos">0</div>
+        <div class="stat-label">Pagos Vencidos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="ingresosMensuales">$0</div>
+        <div class="stat-label">Ingresos Estimados</div>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Cargando datos...</p>
+    </div>
 
     <!-- Formulario de Ingreso -->
-    <form id="registroForm">
-      <label for="nombre">Nombre del Niño:</label>
-      <input type="text" id="nombre" name="nombre" required><br><br>
+    <div class="card">
+      <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+        <i class="fas fa-plus-circle"></i> Registro de Niño
+      </h2>
+      
+      <form id="registroForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre"><i class="fas fa-user"></i> Nombre del Niño</label>
+            <input type="text" id="nombre" name="nombre" class="form-control" required>
+          </div>
 
-      <label for="fechaNacimiento">Fecha de Nacimiento:</label>
-      <input type="date" id="fechaNacimiento" name="fechaNacimiento" required><br><br>
+          <div class="form-group">
+            <label for="fechaNacimiento"><i class="fas fa-birthday-cake"></i> Fecha de Nacimiento</label>
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-control" required>
+          </div>
 
-      <label for="horaEntrada">Hora de Entrada:</label>
-      <input type="time" id="horaEntrada" name="horaEntrada"><br><br>
+          <div class="form-group">
+            <label for="horaEntrada"><i class="fas fa-clock"></i> Hora de Entrada</label>
+            <input type="time" id="horaEntrada" name="horaEntrada" class="form-control">
+          </div>
 
-      <label for="horaSalida">Hora de Salida:</label>
-      <input type="time" id="horaSalida" name="horaSalida"><br><br>
+          <div class="form-group">
+            <label for="horaSalida"><i class="fas fa-clock"></i> Hora de Salida</label>
+            <input type="time" id="horaSalida" name="horaSalida" class="form-control">
+          </div>
 
-      <label>Días de la Semana:</label><br>
-      <input type="checkbox" id="lunes" name="diasSemana" value="Lunes">
-      <label for="lunes">Lunes</label>
-      <input type="checkbox" id="martes" name="diasSemana" value="Martes">
-      <label for="martes">Martes</label>
-      <input type="checkbox" id="miercoles" name="diasSemana" value="Miércoles">
-      <label for="miercoles">Miércoles</label>
-      <input type="checkbox" id="jueves" name="diasSemana" value="Jueves">
-      <label for="jueves">Jueves</label>
-      <input type="checkbox" id="viernes" name="diasSemana" value="Viernes">
-      <label for="viernes">Viernes</label><br><br>
+          <div class="form-group">
+            <label for="fechaIngresoCorte"><i class="fas fa-calendar-alt"></i> Fecha de Corte</label>
+            <input type="date" id="fechaIngresoCorte" name="fechaIngresoCorte" class="form-control" required>
+          </div>
 
-      <input type="checkbox" id="recorrido" name="recorrido">
-      <label for="recorrido">Hace Recorrido</label><br><br>
+          <div class="form-group">
+            <label for="costoMensual"><i class="fas fa-dollar-sign"></i> Valor Mensual</label>
+            <input type="number" id="costoMensual" name="costoMensual" min="0" step="0.01" class="form-control" required>
+          </div>
+        </div>
 
-      <label for="fechaIngresoCorte">Fecha de Ingreso (Corte):</label>
-      <input type="date" id="fechaIngresoCorte" name="fechaIngresoCorte" required><br><br>
+        <div class="form-grid">
+          <div class="form-group">
+            <label><i class="fas fa-calendar-week"></i> Días de la Semana</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="lunes" name="diasSemana" value="Lunes">
+                <label for="lunes">Lunes</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="martes" name="diasSemana" value="Martes">
+                <label for="martes">Martes</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="miercoles" name="diasSemana" value="Miércoles">
+                <label for="miercoles">Miércoles</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="jueves" name="diasSemana" value="Jueves">
+                <label for="jueves">Jueves</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="viernes" name="diasSemana" value="Viernes">
+                <label for="viernes">Viernes</label>
+              </div>
+            </div>
+          </div>
 
-      <label for="observaciones">Observaciones:</label>
-      <textarea id="observaciones" name="observaciones"></textarea><br><br>
+          <div class="form-group">
+            <label><i class="fas fa-bus"></i> Tipo de Cliente</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="radio" id="prepago" name="tipoCliente" value="Prepago" required>
+                <label for="prepago">Prepago</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="radio" id="pospago" name="tipoCliente" value="Pospago" required>
+                <label for="pospago">Pospago</label>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <label for="costoMensual">Valor:</label>
-      <input type="number" id="costoMensual" name="costoMensual" min="0" step="0.01" required><br><br>
+        <div class="form-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="recorrido" name="recorrido">
+            <label for="recorrido"><i class="fas fa-route"></i> Hace Recorrido</label>
+          </div>
+        </div>
 
-      <label>Tipo de Cliente:</label>
-      <input type="radio" id="prepago" name="tipoCliente" value="Prepago" required>
-      <label for="prepago">Prepago</label>
-      <input type="radio" id="pospago" name="tipoCliente" value="Pospago" required>
-      <label for="pospago">Pospago</label><br><br>
+        <div class="form-group">
+          <label for="observaciones"><i class="fas fa-sticky-note"></i> Observaciones</label>
+          <textarea id="observaciones" name="observaciones" class="form-control" rows="3"></textarea>
+        </div>
 
-      <button type="button" id="guardarBtn">Guardar</button>
-      <button type="button" id="actualizarBtn" style="display:none;">Actualizar</button>
-      <input type="hidden" id="registroId">
-    </form>
+        <div class="form-actions">
+          <button type="button" id="guardarBtn" class="btn btn-primary">
+            <i class="fas fa-save"></i> Guardar
+          </button>
+          <button type="button" id="actualizarBtn" class="btn btn-success" style="display:none;">
+            <i class="fas fa-edit"></i> Actualizar
+          </button>
+          <button type="button" id="cancelarBtn" class="btn btn-secondary" style="display:none;">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
 
-    <!-- Checkbox para habilitar/deshabilitar edición -->
-    <div>
-      <input type="checkbox" id="habilitarEdicion">
-      <label for="habilitarEdicion">Habilitar Edición</label>
+        <input type="hidden" id="registroId">
+      </form>
+    </div>
+
+    <!-- Toggle de Edición -->
+    <div class="card toggle-switch">
+      <label class="switch">
+        <input type="checkbox" id="habilitarEdicion">
+        <span class="slider"></span>
+      </label>
+      <label for="habilitarEdicion" style="font-weight: 600;">
+        <i class="fas fa-edit"></i> Habilitar Edición
+      </label>
     </div>
 
     <!-- Tabla de Registros -->
-    <table id="registrosTable">
-      <thead>
-        <tr>
-          <th data-columna="nombre">Nombre</th>
-          <!-- <th>Fecha Nacimiento</th> -->
-          <th>Edad</th>
-          <th data-columna="horaEntrada">Entrada</th>
-          <th data-columna="horaSalida">Salida</th>
-          <th>Días</th>
-          <th>Recorrido</th>
-          <th data-columna="fechaIngresoCorte">Corte</th>
-          <th data-columna="costoMensual">Valor</th>
-          <th data-columna="tipoCliente">Cliente</th>
-          <th data-columna="estadoPago">Estado Pago</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Los registros se insertarán aquí dinámicamente -->
-      </tbody>
-    </table>
+    <div class="card">
+      <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+        <i class="fas fa-table"></i> Lista de Niños Registrados
+      </h2>
+      
+      <div class="table-container">
+        <table id="registrosTable" class="table">
+          <thead>
+            <tr>
+              <th data-columna="nombre">
+                <i class="fas fa-user"></i> Nombre <i class="fas fa-sort"></i>
+              </th>
+              <th>
+                <i class="fas fa-baby"></i> Edad
+              </th>
+              <th data-columna="horaEntrada">
+                <i class="fas fa-sign-in-alt"></i> Entrada <i class="fas fa-sort"></i>
+              </th>
+              <th data-columna="horaSalida">
+                <i class="fas fa-sign-out-alt"></i> Salida <i class="fas fa-sort"></i>
+              </th>
+              <th>
+                <i class="fas fa-calendar-week"></i> Días
+              </th>
+              <th>
+                <i class="fas fa-bus"></i> Recorrido
+              </th>
+              <th data-columna="fechaIngresoCorte">
+                <i class="fas fa-calendar-alt"></i> Corte <i class="fas fa-sort"></i>
+              </th>
+              <th data-columna="costoMensual">
+                <i class="fas fa-dollar-sign"></i> Valor <i class="fas fa-sort"></i>
+              </th>
+              <th data-columna="tipoCliente">
+                <i class="fas fa-user-tag"></i> Cliente <i class="fas fa-sort"></i>
+              </th>
+              <th data-columna="estadoPago">
+                <i class="fas fa-credit-card"></i> Estado <i class="fas fa-sort"></i>
+              </th>
+              <th>
+                <i class="fas fa-cogs"></i> Acciones
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Los registros se insertarán aquí dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <!-- Alertas -->
-    <div id="alertas">
+    <div id="alertas" class="alerts">
       <!-- Las alertas se insertarán aquí dinámicamente -->
     </div>
-    
-     <!-- Visualización de la edad detallada -->
-     <div id="edadDetallada"></div>
   </div>
 
-  <script src="js/storage.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Modal para Pagos -->
+  <div id="pagoModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2><i class="fas fa-credit-card"></i> Registrar Pago</h2>
+      <br>
+      <div id="pagoInfo"></div>
+      <br>
+      <div class="form-group">
+        <label for="montoPago"><i class="fas fa-dollar-sign"></i> Monto Pagado</label>
+        <input type="number" id="montoPago" class="form-control" min="0" step="0.01">
+      </div>
+      <br>
+      <div class="form-actions">
+        <button type="button" id="confirmarPago" class="btn btn-success">
+          <i class="fas fa-check"></i> Confirmar Pago
+        </button>
+        <button type="button" id="cancelarPago" class="btn btn-secondary">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" id="syncBtn" title="Sincronizar con Firebase">
+    <i class="fas fa-sync"></i>
+  </button>
+
+  <script type="module">
+    // Firebase Configuration (Replace with your config)
+    const firebaseConfig = {
+      // apiKey: "your-api-key",
+      // authDomain: "your-auth-domain",
+      // databaseURL: "your-database-url",
+      // projectId: "your-project-id",
+      // storageBucket: "your-storage-bucket",
+      // messagingSenderId: "your-sender-id",
+      // appId: "your-app-id"
+    };
+
+    // Firebase Integration (Simulated for demo)
+    class FirebaseService {
+      constructor() {
+        this.connected = false;
+        this.data = [];
+        this.simulateConnection();
+      }
+
+      simulateConnection() {
+        setTimeout(() => {
+          this.connected = true;
+          this.updateConnectionStatus();
+          this.loadData();
+        }, 2000);
+      }
+
+      updateConnectionStatus() {
+        const statusEl = document.getElementById('connectionStatus');
+        if (this.connected) {
+          statusEl.className = 'connection-status connected';
+          statusEl.innerHTML = '<i class="fas fa-wifi"></i> Conectado';
+        } else {
+          statusEl.className = 'connection-status disconnected';
+          statusEl.innerHTML = '<i class="fas fa-wifi"></i> Desconectado';
+        }
+      }
+
+      async loadData() {
+        const loading = document.getElementById('loading');
+        loading.classList.add('show');
+        
+        // Simulate loading from Firebase
+        setTimeout(() => {
+          const localData = this.getLocalStorage();
+          this.data = localData;
+          loading.classList.remove('show');
+          app.actualizarTabla();
+          app.actualizarStats();
+        }, 1500);
+      }
+
+      getLocalStorage() {
+        const data = localStorage.getItem('registros');
+        return data ? JSON.parse(data) : [];
+      }
+
+      saveToLocalStorage(data) {
+        localStorage.setItem('registros', JSON.stringify(data));
+      }
+
+      async saveData(data) {
+        // Simulate Firebase save
+        this.data = data;
+        this.saveToLocalStorage(data);
+        return Promise.resolve();
+      }
+
+      async getData() {
+        return Promise.resolve(this.data);
+      }
+
+      async deleteRecord(id) {
+        this.data = this.data.filter(record => record.id !== id);
+        this.saveToLocalStorage(this.data);
+        return Promise.resolve();
+      }
+
+      async updateRecord(id, newData) {
+        this.data = this.data.map(record => {
+          if (record.id === id) {
+            return { ...record, ...newData };
+          }
+          return record;
+        });
+        this.saveToLocalStorage(this.data);
+        return Promise.resolve();
+      }
+
+      async sync() {
+        // Simulate sync process
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            this.showAlert('Datos sincronizados correctamente', 'success');
+            resolve();
+          }, 1000);
+        });
+      }
+
+      showAlert(message, type = 'info') {
+        const alertsDiv = document.getElementById('alertas');
+        const alert = document.createElement('div');
+        alert.className = `alert alert-${type}`;
+        
+        const icon = type === 'success' ? 'check-circle' : 
+                    type === 'warning' ? 'exclamation-triangle' :
+                    type === 'danger' ? 'exclamation-circle' : 'info-circle';
+        
+        alert.innerHTML = `
+          <i class="fas fa-${icon}"></i>
+          <span>${message}</span>
+        `;
+        
+        alertsDiv.appendChild(alert);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          if (alert.parentNode) {
+            alert.parentNode.removeChild(alert);
+          }
+        }, 5000);
+      }
+    }
+
+    // Main Application Class
+    class ChildCareApp {
+      constructor() {
+        this.firebase = new FirebaseService();
+        this.columnaOrdenada = null;
+        this.ordenAscendente = true;
+        this.currentEditId = null;
+        this.initializeElements();
+        this.attachEventListeners();
+        this.verificarPagosVencidos();
+      }
+
+      initializeElements() {
+        this.elements = {
+          form: document.getElementById("registroForm"),
+          nombre: document.getElementById("nombre"),
+          fechaNacimiento: document.getElementById("fechaNacimiento"),
+          horaEntrada: document.getElementById("horaEntrada"),
+          horaSalida: document.getElementById("horaSalida"),
+          recorrido: document.getElementById("recorrido"),
+          fechaIngresoCorte: document.getElementById("fechaIngresoCorte"),
+          observaciones: document.getElementById("observaciones"),
+          costoMensual: document.getElementById("costoMensual"),
+          prepago: document.getElementById("prepago"),
+          pospago: document.getElementById("pospago"),
+          guardarBtn: document.getElementById("guardarBtn"),
+          actualizarBtn: document.getElementById("actualizarBtn"),
+          cancelarBtn: document.getElementById("cancelarBtn"),
+          registroId: document.getElementById("registroId"),
+          table: document.getElementById("registrosTable"),
+          alertas: document.getElementById("alertas"),
+          habilitarEdicion: document.getElementById("habilitarEdicion"),
+          pagoModal: document.getElementById("pagoModal"),
+          pagoInfo: document.getElementById("pagoInfo"),
+          montoPago: document.getElementById("montoPago"),
+          confirmarPago: document.getElementById("confirmarPago"),
+          cancelarPago: document.getElementById("cancelarPago"),
+          syncBtn: document.getElementById("syncBtn"),
+          totalNinos: document.getElementById("totalNinos"),
+          pagosVencidos: document.getElementById("pagosVencidos"),
+          ingresosMensuales: document.getElementById("ingresosMensuales")
+        };
+      }
+
+      attachEventListeners() {
+        // Form buttons
+        this.elements.guardarBtn.addEventListener("click", () => this.guardarRegistro());
+        this.elements.actualizarBtn.addEventListener("click", () => this.actualizarRegistro());
+        this.elements.cancelarBtn.addEventListener("click", () => this.cancelarEdicion());
+        
+        // Edit toggle
+        this.elements.habilitarEdicion.addEventListener("change", () => {
+          this.actualizarEstadoBotones();
+        });
+
+        // Table sorting
+        document.querySelectorAll('th[data-columna]').forEach(th => {
+          th.addEventListener('click', () => this.ordenarTabla(th.dataset.columna));
+        });
+
+        // Modal events
+        document.querySelector('.close').addEventListener('click', () => {
+          this.elements.pagoModal.style.display = 'none';
+        });
+        
+        this.elements.confirmarPago.addEventListener('click', () => this.confirmarPago());
+        this.elements.cancelarPago.addEventListener('click', () => {
+          this.elements.pagoModal.style.display = 'none';
+        });
+
+        // Sync button
+        this.elements.syncBtn.addEventListener('click', () => this.sincronizar());
+
+        // Close modal on outside click
+        window.addEventListener('click', (event) => {
+          if (event.target === this.elements.pagoModal) {
+            this.elements.pagoModal.style.display = 'none';
+          }
+        });
+      }
+
+      calcularEdad(fechaNacimiento) {
+        const fechaNac = new Date(fechaNacimiento);
+        const hoy = new Date();
+
+        let edadAnios = hoy.getFullYear() - fechaNac.getFullYear();
+        let edadMeses = hoy.getMonth() - fechaNac.getMonth();
+        let edadDias = hoy.getDate() - fechaNac.getDate();
+
+        if (edadMeses < 0 || (edadMeses === 0 && edadDias < 0)) {
+          edadAnios--;
+          edadMeses += 12;
+          if (edadDias < 0) {
+            const ultimoDiaMesAnterior = new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate();
+            edadDias += ultimoDiaMesAnterior;
+            edadMeses--;
+          }
+        }
+
+        return {
+          anios: edadAnios,
+          meses: edadMeses,
+          dias: edadDias
+        };
+      }
+
+      enmascararFechaCorte(fecha) {
+        const fechaObj = new Date(fecha);
+        const mes = 'XX';
+        const anio = 'X';
+        return `${fechaObj.getDate()}/${mes}/${anio}`;
+      }
+
+      async actualizarTabla() {
+        try {
+          const registros = await this.firebase.getData();
+          const tbody = this.elements.table.querySelector("tbody");
+          tbody.innerHTML = "";
+
+          registros.forEach(registro => {
+            const edadCalculada = this.calcularEdad(registro.fechaNacimiento);
+            const edadTexto = `${edadCalculada.anios}a ${edadCalculada.meses}m ${edadCalculada.dias}d`;
+            const diasSeleccionados = registro.diasSemana ? 
+              registro.diasSemana.map(dia => dia.substring(0, 2)).join(', ') : '';
+            const fechaCorteEnmascarada = this.enmascararFechaCorte(registro.fechaIngresoCorte);
+            
+            const estadoPago = registro.estadoPago || 'Pendiente';
+            const badgeClass = estadoPago === 'Pagado' ? 'badge-success' : 
+                              estadoPago === 'Pendiente' ? 'badge-warning' : 'badge-danger';
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><strong>${registro.nombre}</strong></td>
+              <td>${edadTexto}</td>
+              <td>${registro.horaEntrada || 'N/A'}</td>
+              <td>${registro.horaSalida || 'N/A'}</td>
+              <td>${diasSeleccionados}</td>
+              <td>${registro.recorrido ? '<i class="fas fa-check text-success"></i>' : '<i class="fas fa-times text-muted"></i>'}</td>
+              <td>${fechaCorteEnmascarada}</td>
+              <td><strong>${registro.costoMensual}</strong></td>
+              <td><span class="badge ${registro.tipoCliente === 'Prepago' ? 'badge-success' : 'badge-warning'}">${registro.tipoCliente}</span></td>
+              <td><span class="badge ${badgeClass}">${estadoPago}</span></td>
+              <td class="actions">
+                <button class="btn btn-warning editarBtn" data-id="${registro.id}">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger eliminarBtn" data-id="${registro.id}">
+                  <i class="fas fa-trash"></i>
+                </button>
+                <button class="btn btn-success pagarBtn" data-id="${registro.id}">
+                  <i class="fas fa-dollar-sign"></i>
+                </button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+
+          // Add event listeners to dynamic buttons
+          this.attachDynamicEventListeners();
+          this.actualizarEstadoBotones();
+          
+        } catch (error) {
+          console.error('Error updating table:', error);
+          this.firebase.showAlert('Error al cargar los datos', 'danger');
+        }
+      }
+
+      attachDynamicEventListeners() {
+        document.querySelectorAll('.editarBtn').forEach(button => {
+          button.addEventListener('click', () => this.editarRegistro(button.dataset.id));
+        });
+
+        document.querySelectorAll('.eliminarBtn').forEach(button => {
+          button.addEventListener('click', () => this.eliminarRegistro(button.dataset.id));
+        });
+
+        document.querySelectorAll('.pagarBtn').forEach(button => {
+          button.addEventListener('click', () => this.mostrarModalPago(button.dataset.id));
+        });
+      }
+
+      async guardarRegistro() {
+        try {
+          const formData = this.getFormData();
+          if (!this.validarFormulario(formData)) return;
+
+          const registro = {
+            id: this.generarIdUnico(),
+            ...formData,
+            fechaCreacion: new Date().toISOString()
+          };
+
+          const registros = await this.firebase.getData();
+          registros.push(registro);
+          await this.firebase.saveData(registros);
+          
+          this.elements.form.reset();
+          await this.actualizarTabla();
+          this.actualizarStats();
+          this.firebase.showAlert('Registro guardado correctamente', 'success');
+          
+        } catch (error) {
+          console.error('Error saving record:', error);
+          this.firebase.showAlert('Error al guardar el registro', 'danger');
+        }
+      }
+
+      async editarRegistro(id) {
+        try {
+          const registros = await this.firebase.getData();
+          const registro = registros.find(r => r.id === id);
+
+          if (registro) {
+            this.llenarFormulario(registro);
+            this.currentEditId = id;
+            this.elements.guardarBtn.style.display = "none";
+            this.elements.actualizarBtn.style.display = "inline-flex";
+            this.elements.cancelarBtn.style.display = "inline-flex";
+            this.elements.registroId.value = registro.id;
+
+            // Scroll to form
+            this.elements.form.scrollIntoView({ behavior: 'smooth' });
+          }
+        } catch (error) {
+          console.error('Error editing record:', error);
+          this.firebase.showAlert('Error al cargar el registro', 'danger');
+        }
+      }
+
+      async actualizarRegistro() {
+        try {
+          const id = this.elements.registroId.value;
+          const formData = this.getFormData();
+          if (!this.validarFormulario(formData)) return;
+
+          const updatedData = {
+            ...formData,
+            fechaActualizacion: new Date().toISOString()
+          };
+
+          await this.firebase.updateRecord(id, updatedData);
+          this.cancelarEdicion();
+          await this.actualizarTabla();
+          this.actualizarStats();
+          this.firebase.showAlert('Registro actualizado correctamente', 'success');
+          
+        } catch (error) {
+          console.error('Error updating record:', error);
+          this.firebase.showAlert('Error al actualizar el registro', 'danger');
+        }
+      }
+
+      cancelarEdicion() {
+        this.elements.form.reset();
+        this.elements.guardarBtn.style.display = "inline-flex";
+        this.elements.actualizarBtn.style.display = "none";
+        this.elements.cancelarBtn.style.display = "none";
+        this.currentEditId = null;
+      }
+
+      async eliminarRegistro(id) {
+        if (confirm("¿Está seguro que desea eliminar este registro?")) {
+          try {
+            await this.firebase.deleteRecord(id);
+            await this.actualizarTabla();
+            this.actualizarStats();
+            this.firebase.showAlert('Registro eliminado correctamente', 'success');
+          } catch (error) {
+            console.error('Error deleting record:', error);
+            this.firebase.showAlert('Error al eliminar el registro', 'danger');
+          }
+        }
+      }
+
+      mostrarModalPago(id) {
+        this.firebase.getData().then(registros => {
+          const registro = registros.find(r => r.id === id);
+          if (registro) {
+            this.elements.pagoInfo.innerHTML = `
+              <div style="text-align: center;">
+                <h3>${registro.nombre}</h3>
+                <p><strong>Valor mensual:</strong> ${registro.costoMensual}</p>
+                <p><strong>Estado actual:</strong> <span class="badge ${
+                  registro.estadoPago === 'Pagado' ? 'badge-success' : 'badge-warning'
+                }">${registro.estadoPago || 'Pendiente'}</span></p>
+              </div>
+            `;
+            this.elements.montoPago.value = registro.costoMensual;
+            this.elements.pagoModal.style.display = 'block';
+            this.elements.pagoModal.dataset.registroId = id;
+          }
+        });
+      }
+
+      async confirmarPago() {
+        try {
+          const id = this.elements.pagoModal.dataset.registroId;
+          const montoPagado = parseFloat(this.elements.montoPago.value);
+          
+          if (isNaN(montoPagado) || montoPagado < 0) {
+            this.firebase.showAlert('Por favor ingrese un monto válido', 'warning');
+            return;
+          }
+
+          const registros = await this.firebase.getData();
+          const registro = registros.find(r => r.id === id);
+          
+          if (registro) {
+            const updatedData = {
+              montoPagado: montoPagado,
+              estadoPago: montoPagado >= registro.costoMensual ? 'Pagado' : 'Parcial',
+              fechaPago: new Date().toISOString()
+            };
+
+            await this.firebase.updateRecord(id, updatedData);
+            this.elements.pagoModal.style.display = 'none';
+            await this.actualizarTabla();
+            this.actualizarStats();
+            this.firebase.showAlert('Pago registrado correctamente', 'success');
+          }
+        } catch (error) {
+          console.error('Error processing payment:', error);
+          this.firebase.showAlert('Error al procesar el pago', 'danger');
+        }
+      }
+
+      getFormData() {
+        const diasSemana = Array.from(document.querySelectorAll('input[name="diasSemana"]:checked'))
+          .map(checkbox => checkbox.value);
+        
+        return {
+          nombre: this.elements.nombre.value,
+          fechaNacimiento: this.elements.fechaNacimiento.value,
+          horaEntrada: this.elements.horaEntrada.value,
+          horaSalida: this.elements.horaSalida.value,
+          diasSemana: diasSemana,
+          recorrido: this.elements.recorrido.checked,
+          fechaIngresoCorte: this.elements.fechaIngresoCorte.value,
+          observaciones: this.elements.observaciones.value,
+          costoMensual: parseFloat(this.elements.costoMensual.value),
+          tipoCliente: this.elements.prepago.checked ? "Prepago" : "Pospago"
+        };
+      }
+
+      llenarFormulario(registro) {
+        this.elements.nombre.value = registro.nombre;
+        this.elements.fechaNacimiento.value = registro.fechaNacimiento;
+        this.elements.horaEntrada.value = registro.horaEntrada || '';
+        this.elements.horaSalida.value = registro.horaSalida || '';
+        this.elements.recorrido.checked = registro.recorrido;
+        this.elements.fechaIngresoCorte.value = registro.fechaIngresoCorte;
+        this.elements.observaciones.value = registro.observaciones || '';
+        this.elements.costoMensual.value = registro.costoMensual;
+
+        // Set checkboxes for days
+        document.querySelectorAll('input[name="diasSemana"]').forEach(checkbox => {
+          checkbox.checked = registro.diasSemana && registro.diasSemana.includes(checkbox.value);
+        });
+
+        // Set radio buttons
+        if (registro.tipoCliente === "Prepago") {
+          this.elements.prepago.checked = true;
+        } else {
+          this.elements.pospago.checked = true;
+        }
+      }
+
+      validarFormulario(formData) {
+        if (!formData.nombre.trim()) {
+          this.firebase.showAlert('El nombre es obligatorio', 'warning');
+          return false;
+        }
+        
+        if (!formData.fechaNacimiento) {
+          this.firebase.showAlert('La fecha de nacimiento es obligatoria', 'warning');
+          return false;
+        }
+        
+        if (!formData.fechaIngresoCorte) {
+          this.firebase.showAlert('La fecha de corte es obligatoria', 'warning');
+          return false;
+        }
+        
+        if (isNaN(formData.costoMensual) || formData.costoMensual <= 0) {
+          this.firebase.showAlert('El valor mensual debe ser mayor a cero', 'warning');
+          return false;
+        }
+
+        return true;
+      }
+
+      actualizarEstadoBotones() {
+        const disabled = !this.elements.habilitarEdicion.checked;
+        document.querySelectorAll('.editarBtn, .eliminarBtn, .pagarBtn').forEach(button => {
+          button.disabled = disabled;
+          button.style.opacity = disabled ? '0.5' : '1';
+        });
+      }
+
+      async ordenarTabla(columna) {
+        try {
+          const registros = await this.firebase.getData();
+
+          if (this.columnaOrdenada === columna) {
+            this.ordenAscendente = !this.ordenAscendente;
+          } else {
+            this.columnaOrdenada = columna;
+            this.ordenAscendente = true;
+          }
+
+          registros.sort((a, b) => {
+            let valorA = a[columna];
+            let valorB = b[columna];
+
+            if (typeof valorA === 'string') {
+              valorA = valorA.toLowerCase();
+              valorB = valorB.toLowerCase();
+            }
+
+            if (valorA < valorB) {
+              return this.ordenAscendente ? -1 : 1;
+            }
+            if (valorA > valorB) {
+              return this.ordenAscendente ? 1 : -1;
+            }
+            return 0;
+          });
+
+          await this.firebase.saveData(registros);
+          await this.actualizarTabla();
+        } catch (error) {
+          console.error('Error sorting table:', error);
+        }
+      }
+
+      async verificarPagosVencidos() {
+        try {
+          const registros = await this.firebase.getData();
+          const alertas = [];
+          const hoy = new Date();
+
+          registros.forEach(registro => {
+            if (registro.tipoCliente === 'Pospago' && registro.estadoPago !== 'Pagado') {
+              const fechaCorte = new Date(registro.fechaIngresoCorte);
+              const fechaVencimiento = new Date(fechaCorte);
+              fechaVencimiento.setDate(fechaCorte.getDate() + 5);
+
+              if (hoy > fechaVencimiento) {
+                const fechaCorteEnmascarada = this.enmascararFechaCorte(registro.fechaIngresoCorte);
+                alertas.push({
+                  type: 'danger',
+                  message: `Pago vencido para ${registro.nombre}. Fecha de corte: ${fechaCorteEnmascarada}`
+                });
+              } else if (hoy >= fechaCorte) {
+                const fechaCorteEnmascarada = this.enmascararFechaCorte(registro.fechaIngresoCorte);
+                alertas.push({
+                  type: 'warning',
+                  message: `Pago próximo a vencer para ${registro.nombre}. Fecha de corte: ${fechaCorteEnmascarada}`
+                });
+              }
+            }
+          });
+
+          this.mostrarAlertas(alertas);
+        } catch (error) {
+          console.error('Error checking overdue payments:', error);
+        }
+      }
+
+      mostrarAlertas(alertas) {
+        this.elements.alertas.innerHTML = '';
+
+        if (alertas.length > 0) {
+          alertas.forEach(alerta => {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${alerta.type}`;
+            
+            const icon = alerta.type === 'danger' ? 'exclamation-circle' : 
+                        alerta.type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+            
+            alertDiv.innerHTML = `
+              <i class="fas fa-${icon}"></i>
+              <span>${alerta.message}</span>
+            `;
+            
+            this.elements.alertas.appendChild(alertDiv);
+          });
+        } else {
+          const alertDiv = document.createElement('div');
+          alertDiv.className = 'alert alert-success';
+          alertDiv.innerHTML = `
+            <i class="fas fa-check-circle"></i>
+            <span>No hay alertas pendientes. ¡Todo está al día!</span>
+          `;
+          this.elements.alertas.appendChild(alertDiv);
+        }
+      }
+
+      async actualizarStats() {
+        try {
+          const registros = await this.firebase.getData();
+          
+          // Total niños
+          this.elements.totalNinos.textContent = registros.length;
+          
+          // Pagos vencidos
+          const hoy = new Date();
+          const pagosVencidos = registros.filter(registro => {
+            if (registro.tipoCliente === 'Pospago' && registro.estadoPago !== 'Pagado') {
+              const fechaCorte = new Date(registro.fechaIngresoCorte);
+              const fechaVencimiento = new Date(fechaCorte);
+              fechaVencimiento.setDate(fechaCorte.getDate() + 5);
+              return hoy > fechaVencimiento;
+            }
+            return false;
+          });
+          this.elements.pagosVencidos.textContent = pagosVencidos.length;
+          
+          // Ingresos mensuales estimados
+          const ingresoTotal = registros.reduce((total, registro) => {
+            return total + (registro.costoMensual || 0);
+          }, 0);
+          this.elements.ingresosMensuales.textContent = `${ingresoTotal.toLocaleString()}`;
+          
+        } catch (error) {
+          console.error('Error updating stats:', error);
+        }
+      }
+
+      async sincronizar() {
+        try {
+          this.elements.syncBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+          this.elements.syncBtn.disabled = true;
+          
+          await this.firebase.sync();
+          await this.actualizarTabla();
+          this.actualizarStats();
+          
+          this.elements.syncBtn.innerHTML = '<i class="fas fa-sync"></i>';
+          this.elements.syncBtn.disabled = false;
+          
+        } catch (error) {
+          console.error('Error syncing:', error);
+          this.firebase.showAlert('Error al sincronizar', 'danger');
+          this.elements.syncBtn.innerHTML = '<i class="fas fa-sync"></i>';
+          this.elements.syncBtn.disabled = false;
+        }
+      }
+
+      generarIdUnico() {
+        return Date.now().toString(36) + Math.random().toString(36).substr(2);
+      }
+    }
+
+    // Initialize the application
+    const app = new ChildCareApp();
+    window.app = app; // Make it globally available for debugging
+  </script>
+
+  <style>
+    .text-success { color: var(--success-color) !important; }
+    .text-muted { color: var(--text-secondary) !important; }
+    
+    @media (max-width: 600px) {
+      .table {
+        min-width: auto;
+      }
+      
+      .table th,
+      .table td {
+        display: none;
+      }
+      
+      .table th:first-child,
+      .table td:first-child,
+      .table th:nth-child(2),
+      .table td:nth-child(2),
+      .table th:last-child,
+      .table td:last-child {
+        display: table-cell;
+      }
+      
+      .table th {
+        font-size: 0.8rem;
+      }
+      
+      .table td {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
 </body>
 </html>
